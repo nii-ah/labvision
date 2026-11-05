@@ -14,6 +14,8 @@ import adhesionRoutes from './routes/adhesion.routes';
 import projetRoutes from './routes/projet.routes';
 import materielRoutes from './routes/materiel.routes';
 import evenementRoutes from './routes/evenement.routes';
+import discussionRoutes from './routes/discussion.routes';
+
 
 
 
@@ -59,4 +61,6 @@ app.use('/api/materiels', materielRoutes);
 
 
 app.use('/api/evenements', evenementRoutes);
+
+app.use('/api/discussions', discussionRoutes);
 
