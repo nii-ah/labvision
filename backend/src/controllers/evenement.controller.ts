@@ -113,11 +113,11 @@ export const viewPhoto = async (req: AuthRequest, res: Response) => {
     if (!evenement || !evenement.photo || (!isConnected && !evenement.visible_vitrine)) {
       return res.status(404).json({ message: 'Photo introuvable.' });
     }
-    if (!storageService.fileExists(evenement.photo)) {
-      return res.status(404).json({ message: 'Photo introuvable.' });
-    }
-
-    return res.sendFile(storageService.getAbsolutePath(evenement.photo));
+    const envoye = await storageService.sendFile(evenement.photo, req, res);
+        if (!envoye) {
+        return res.status(404).json({ message: 'Photo introuvable.' });
+        }
+        return res;
   } catch (error) {
     console.error('Erreur viewPhoto (événement):', error);
     return res.status(500).json({ message: 'Erreur serveur, veuillez réessayer.' });

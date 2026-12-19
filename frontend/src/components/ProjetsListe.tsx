@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Eye, Pencil, Trash2, Loader2 } from 'lucide-react';
+import { fileUrl } from '../services/api';
+
 
 interface Projet {
   id: number;
@@ -76,7 +78,7 @@ export default function ProjetsListe({
         return (
           <div key={projet.id} className="card flex flex-col gap-3">
             <img
-              src={`/uploads/${projet.image_couverture}`}
+              src={fileUrl(projet.image_couverture)}
               alt={projet.titre}
               className="w-full h-40 object-cover"
               style={{ borderRadius: 'var(--radius-md)' }}

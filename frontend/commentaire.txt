@@ -55,3 +55,6 @@ note pour mon livre sue la securiter:
     logique metier du ressoure et projet est deja terminer mais il faut tester
 
     K
+
+
+mot de passe de suparbase pour la base de donnés du projet VISION: tBEpItzS8RzsI0Oe

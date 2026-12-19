@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Filter, Eye, Loader2, Plus } from 'lucide-react';
-import api, { API_BASE_URL } from '../../services/api';
+import api, { fileUrl } from '../../services/api';
+
 
 interface Domaine {
   id: number;
@@ -60,7 +61,7 @@ export function ProjetListPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
 
         <div className="mb-8">
-          <Link to="/home" className="flex items-center gap-2 text-label text-text-secondary hover:text-(--color-primary) mb-6 w-fit">
+          <Link to="/home" className="flex items-center gap-2 text-label text-text-secondary hover:text-primary mb-6 w-fit">
             <ArrowLeft className="w-4 h-4" />
             Retour à l'accueil
           </Link>
@@ -127,7 +128,7 @@ export function ProjetListPage() {
                   onMouseLeave={(e) => (e.currentTarget.style.boxShadow = 'var(--shadow-sm)')}
                 >
                   <img
-                    src={`${API_BASE_URL}/uploads/${projet.image_couverture}`}
+                    src={fileUrl(projet.image_couverture)}
                     alt={projet.titre}
                     className="w-full h-44 object-cover"
                     style={{ borderRadius: 'var(--radius-md)' }}

@@ -277,13 +277,14 @@ export const viewFichier = async (req: AuthRequest, res: Response) => {
       return res.status(404).json({ message: 'Fichier introuvable.' });
     }
 
-    if (!storageService.fileExists(fichier.chemin)) {
-      return res.status(404).json({ message: 'Fichier introuvable.' });
-    }
-
-    res.setHeader('Content-Type', fichier.mime_type || 'application/octet-stream');
-    res.setHeader('Content-Disposition', 'inline');
-    return res.sendFile(storageService.getAbsolutePath(fichier.chemin));
+    const envoye = await storageService.sendFile(fichier.chemin, req, res, {
+        contentType: fichier.mime_type || 'application/octet-stream',
+        disposition: 'inline',
+        });
+        if (!envoye) {
+        return res.status(404).json({ message: 'Fichier introuvable.' });
+        }
+return res;
   } catch (error) {
     console.error('Erreur viewFichier:', error);
     return res.status(500).json({ message: 'Erreur serveur, veuillez réessayer.' });

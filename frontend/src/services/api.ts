@@ -1,12 +1,12 @@
 // src/services/api.ts
 import axios from 'axios';
 
+export const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000';
 
-export const API_BASE_URL = 'http://localhost:5000';
 
 
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: `${API_BASE_URL}/api`,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -20,5 +20,11 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+
+
+const FILES_BASE_URL = import.meta.env.VITE_FILES_URL as string;
+export const fileUrl = (chemin: string) => `${FILES_BASE_URL}/${chemin}`;
+
 
 export default api;

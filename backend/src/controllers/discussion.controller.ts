@@ -157,11 +157,15 @@ export const viewImage = async (req: AuthRequest, res: Response) => {
       [imageId, id]
     );
     const image = rows[0];
-    if (!image || !storageService.fileExists(image.chemin)) {
-      return res.status(404).json({ message: 'Image introuvable.' });
-    }
+        if (!image) {
+        return res.status(404).json({ message: 'Image introuvable.' });
+        }
 
-    return res.sendFile(storageService.getAbsolutePath(image.chemin));
+        const envoye = await storageService.sendFile(image.chemin, req, res);
+        if (!envoye) {
+        return res.status(404).json({ message: 'Image introuvable.' });
+        }
+        return res;
   } catch (error) {
     console.error('Erreur viewImage (forum):', error);
     return res.status(500).json({ message: 'Erreur serveur, veuillez réessayer.' });

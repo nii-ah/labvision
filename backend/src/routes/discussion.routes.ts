@@ -1,7 +1,9 @@
+// src/routes/discussion.routes.ts
 import { Router } from 'express';
 import { authenticateToken } from '../middlewares/authenticate';
 import { requireRole } from '../middlewares/requireRole';
 import { uploadDiscussionImages } from '../middlewares/uploadDiscussion';
+import { envoyerVersStockage } from '../middlewares/uploadToStorage';
 import * as ctrl from '../controllers/discussion.controller';
 
 const router = Router();
@@ -23,5 +25,8 @@ router.post('/:id/like', ctrl.toggleLikeDiscussion);
 router.post('/:id/commentaires', ctrl.createCommentaire);
 router.delete('/:id/commentaires/:commentaireId', requireRole('admin'), ctrl.deleteCommentaire);
 router.post('/:id/commentaires/:commentaireId/like', ctrl.toggleLikeCommentaire);
+
+router.post('/', uploadDiscussionImages, envoyerVersStockage('forum'), ctrl.createDiscussion);
+router.patch('/:id', uploadDiscussionImages, envoyerVersStockage('forum'), ctrl.updateDiscussion);
 
 export default router;

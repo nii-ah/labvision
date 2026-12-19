@@ -23,3 +23,5 @@ commentaire.text
 *.njsproj
 *.sln
 *.sw?
+
+.env.local

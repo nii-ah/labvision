@@ -1,8 +1,10 @@
+// src/routes/materiel.routes.ts
 import { Router } from 'express';
 import { authenticateToken } from '../middlewares/authenticate';
 import { optionalAuth } from '../middlewares/optionalAuth';
 import { requireRole } from '../middlewares/requireRole';
 import { uploadMaterielFile } from '../middlewares/uploadMateriel';
+import { envoyerVersStockage } from '../middlewares/uploadToStorage';
 import * as ctrl from '../controllers/materiel.controller';
 
 const router = Router();
@@ -25,5 +27,7 @@ router.patch('/:id/vitrine', authenticateToken, requireRole('admin'), ctrl.toggl
 // Fichiers techniques
 router.post('/:id/fichiers', authenticateToken, gestion, uploadMaterielFile, ctrl.addFichier);
 router.delete('/:id/fichiers/:fichierId', authenticateToken, gestion, ctrl.deleteFichier);
+
+router.post('/:id/fichiers', authenticateToken, gestion, uploadMaterielFile, envoyerVersStockage('materiels'), ctrl.addFichier);
 
 export default router;

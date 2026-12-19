@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
-import api, { API_BASE_URL } from '../../services/api';
+import api, { fileUrl }  from '../../services/api';
 
 interface ProjetComplet {
   id: number;
@@ -78,7 +78,7 @@ export function ProjetDetailPage() {
 
         <div className="card flex flex-col gap-4">
             <img
-            src={`${API_BASE_URL}/uploads/${toutesLesImages[imageActive]}`}
+            src={fileUrl(toutesLesImages[imageActive])}            
             alt={projet.titre}
             className="w-full h-72 object-cover"
             style={{ borderRadius: 'var(--radius-lg)' }}
@@ -96,7 +96,7 @@ export function ProjetDetailPage() {
                     border: i === imageActive ? '2px solid var(--color-primary)' : '1px solid var(--color-border)',
                   }}
                 >
-                <img src={`${API_BASE_URL}/uploads/${img}`} className="w-full h-full object-cover" />                </button>
+                <img src={fileUrl(img)} className="w-full h-full object-cover" />                </button>
               ))}
             </div>
           )}

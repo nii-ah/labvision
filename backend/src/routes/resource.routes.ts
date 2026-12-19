@@ -5,6 +5,7 @@ import { authenticateToken } from '../middlewares/authenticate';
 import { requireRole } from '../middlewares/requireRole';
 import { optionalAuth } from '../middlewares/optionalAuth';
 import { uploadRessourceFile } from '../middlewares/upload';
+import { envoyerVersStockage } from '../middlewares/uploadToStorage';
 
 
 const router = Router();
@@ -24,5 +25,14 @@ router.get('/ressources/:id/download', optionalAuth, downloadRessourceFile);
 router.patch('/ressources/:id', authenticateToken, requireRole('admin'), updateRessource);
 router.delete('/ressources/:id', authenticateToken, requireRole('admin'), deleteRessource);
 router.patch('/ressources/:id/vitrine', authenticateToken, requireRole('admin'), toggleVitrine);
+
+router.post(
+  '/ressources',
+  authenticateToken,
+  requireRole('admin'),
+  uploadRessourceFile,
+  envoyerVersStockage('ressources'),
+  createRessource
+);
 
 export default router;

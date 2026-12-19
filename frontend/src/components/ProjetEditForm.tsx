@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Upload, X, ImagePlus, Loader2 } from 'lucide-react';
+import { fileUrl } from '../services/api';
 
 interface Domaine {
   id: number;
@@ -188,7 +189,7 @@ export default function ProjetEditForm({ projetId }: { projetId: number }) {
         <label className="text-label">Image de couverture</label>
         <div className="relative w-full h-48 overflow-hidden" style={{ borderRadius: 'var(--radius-lg)' }}>
           <img
-            src={couverturePreview || `/uploads/${couvertureActuelle}`}
+            src={couverturePreview || fileUrl(couvertureActuelle ?? '')}
             alt="Couverture"
             className="w-full h-full object-cover"
           />
@@ -208,7 +209,7 @@ export default function ProjetEditForm({ projetId }: { projetId: number }) {
             <div className="flex flex-wrap gap-3">
               {galerieActuelle.map((img) => (
                 <div key={img.id} className="w-20 h-20 overflow-hidden" style={{ borderRadius: 'var(--radius-sm)' }}>
-                  <img src={`/uploads/${img.fichier_url}`} className="w-full h-full object-cover" />
+                  <img src={fileUrl(img.fichier_url)} className="w-full h-full object-cover" />
                 </div>
               ))}
             </div>

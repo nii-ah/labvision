@@ -20,3 +20,16 @@ export const canManageMateriels = (): boolean =>
 
 export const canManageEvenements = (): boolean =>
   isAdmin() || hasRole('resp_activites');
+
+export const getCurrentUserId = (): number | null => {
+  const raw = localStorage.getItem('user');
+  if (!raw) return null;
+  try {
+    const u = JSON.parse(raw);
+    const id = u.id ?? u.userId;
+    return id != null ? Number(id) : null;
+  } catch {
+    return null;
+  }
+};
+

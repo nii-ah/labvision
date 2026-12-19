@@ -261,14 +261,14 @@ export const viewRessourceFile = async (req: AuthRequest, res: Response) => {
       return res.status(404).json({ message: 'Ressource introuvable.' });
     }
 
-    const absolutePath = storageService.getAbsolutePath(ressource.fichier_url);
-    if (!storageService.fileExists(ressource.fichier_url)) {
-      return res.status(404).json({ message: 'Fichier introuvable.' });
-    }
-
-    res.setHeader('Content-Type', MIME_TYPES[ressource.format] || 'application/octet-stream');
-    res.setHeader('Content-Disposition', 'inline'); // affichage dans le navigateur, pas de téléchargement forcé
-    return res.sendFile(absolutePath);
+    const envoye = await storageService.sendFile(ressource.fichier_url, req, res, {
+        contentType: MIME_TYPES[ressource.format] || 'application/octet-stream',
+        disposition: 'inline',
+        });
+        if (!envoye) {
+        return res.status(404).json({ message: 'Fichier introuvable.' });
+        }
+        return res;
 
   } catch (error) {
     console.error('Erreur viewRessourceFile:', error);
@@ -299,15 +299,18 @@ export const downloadRessourceFile = async (req: AuthRequest, res: Response) => 
       return res.status(403).json({ message: 'Cette ressource n\'est pas téléchargeable.' });
     }
 
-    const absolutePath = storageService.getAbsolutePath(ressource.fichier_url);
-    if (!storageService.fileExists(ressource.fichier_url)) {
-      return res.status(404).json({ message: 'Fichier introuvable.' });
-    }
+
 
     const extension = ressource.fichier_url.split('.').pop();
     const downloadName = `${ressource.titre.replace(/[^a-z0-9]/gi, '_')}.${extension}`;
 
-    return res.download(absolutePath, downloadName);
+    const envoye = await storageService.sendFile(ressource.fichier_url, req, res, {
+        disposition: `attachment; filename="${downloadName}"`,
+        });
+        if (!envoye) {
+        return res.status(404).json({ message: 'Fichier introuvable.' });
+        }
+        return res;
 
   } catch (error) {
     console.error('Erreur downloadRessourceFile:', error);

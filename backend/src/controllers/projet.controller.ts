@@ -4,8 +4,7 @@ import { pool } from '../db';
 import { AuthRequest } from '../middlewares/authenticate';
 import { createProjetSchema, updateProjetSchema } from '../Validators/projet.validator';
 import { storageService } from '../services/storage.service';
-import fs from 'fs';
-import path from 'path';
+
 
 export const createProjet = async (req: AuthRequest, res: Response) => {
   try {
@@ -73,8 +72,7 @@ export const createProjet = async (req: AuthRequest, res: Response) => {
 };
 
 
-const UPLOAD_DIR = path.join(__dirname, '../../uploads/projets');
-
+ 
 // Helper : auteur du projet OU admin
 const isAuteurOuAdmin = (req: AuthRequest, auteurId: number): boolean => {
   const isAuteur = req.user!.userId === auteurId;
@@ -209,10 +207,9 @@ export const updateProjet = async (req: AuthRequest, res: Response) => {
 
     // Nouvelle couverture : supprime l'ancienne du disque
     if (nouvelleCouverture) {
-      const ancienChemin = path.join(UPLOAD_DIR, path.basename(projetExistant.image_couverture));
-      if (fs.existsSync(ancienChemin)) fs.unlinkSync(ancienChemin);
-      champs.push('image_couverture = ?');
-      valeurs.push(`projets/${nouvelleCouverture.filename}`);
+    await storageService.deleteFile(projetExistant.image_couverture);
+    champs.push('image_couverture = ?');
+    valeurs.push(`projets/${nouvelleCouverture.filename}`);
     }
 
     if (champs.length > 0) {
@@ -234,10 +231,9 @@ export const updateProjet = async (req: AuthRequest, res: Response) => {
       const [anciennesImages]: any = await pool.query(
         `SELECT fichier_url FROM projet_fichiers WHERE projet_id = ?`, [id]
       );
-      anciennesImages.forEach((img: any) => {
-        const chemin = path.join(UPLOAD_DIR, path.basename(img.fichier_url));
-        if (fs.existsSync(chemin)) fs.unlinkSync(chemin);
-      });
+      for (const img of anciennesImages) {
+        await storageService.deleteFile(img.fichier_url);
+        };
 
       await pool.query(`DELETE FROM projet_fichiers WHERE projet_id = ?`, [id]);
 
@@ -274,10 +270,9 @@ export const deleteProjet = async (req: AuthRequest, res: Response) => {
     );
 
     const cheminsAsupprimer = [projet.image_couverture, ...images.map((img: any) => img.fichier_url)];
-    cheminsAsupprimer.forEach((chemin) => {
-      const cheminComplet = path.join(UPLOAD_DIR, path.basename(chemin));
-      if (fs.existsSync(cheminComplet)) fs.unlinkSync(cheminComplet);
-    });
+        for (const chemin of cheminsAsupprimer) {
+        await storageService.deleteFile(chemin);
+        }
 
     // ON DELETE CASCADE gère projet_domaines et projet_fichiers
     await pool.query(`DELETE FROM projets WHERE id = ?`, [id]);

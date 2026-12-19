@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Pencil, Trash2, Loader2 } from 'lucide-react';
+import { fileUrl } from '../services/api';
 
 interface ProjetComplet {
   id: number;
@@ -81,7 +82,7 @@ export default function ProjetDetail({
       <div className="card flex flex-col gap-4">
         {/* Image principale + miniatures */}
         <img
-          src={`/uploads/${toutesLesImages[imageActive]}`}
+          src={fileUrl(toutesLesImages[imageActive])}
           alt={projet.titre}
           className="w-full h-72 object-cover"
           style={{ borderRadius: 'var(--radius-lg)' }}
@@ -98,7 +99,7 @@ export default function ProjetDetail({
                   border: i === imageActive ? '2px solid var(--color-primary)' : '1px solid var(--color-border)',
                 }}
               >
-                <img src={`/uploads/${img}`} className="w-full h-full object-cover" />
+                <img src={fileUrl(img)} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>

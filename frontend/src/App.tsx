@@ -17,6 +17,9 @@ import MaterielFormPage from "./pages/materiels/MaterielFormPage";
 import MaterielDetailPage from "./pages/materiels/MaterielDetailPage";
 import CalendrierPage from "./pages/evenements/CalendrierPage";
 import EvenementsAdminPage from "./pages/admin/EvenementsAdminPage";
+import ForumPage from "./pages/forum/ForumPage";
+import DiscussionFormPage from "./pages/forum/DiscussionFormPage";
+import DiscussionDetailPage from "./pages/forum/DiscussionDetailPage";
 
 
 
@@ -73,6 +76,10 @@ function App() {
         <Route path="/evenements" element={<CalendrierPage />} />
         <Route path="/admin/evenements" element={<ProtectedRoute><EvenementsAdminPage /></ProtectedRoute>}
         />
+        <Route path="/forum" element={<ProtectedRoute><ForumPage /></ProtectedRoute>} />
+        <Route path="/forum/nouveau" element={<ProtectedRoute><DiscussionFormPage /></ProtectedRoute>} />
+        <Route path="/forum/:id" element={<ProtectedRoute><DiscussionDetailPage /></ProtectedRoute>} />
+        <Route path="/forum/:id/modifier" element={<ProtectedRoute><DiscussionFormPage /></ProtectedRoute>} />
     </Routes>
   );
 }
