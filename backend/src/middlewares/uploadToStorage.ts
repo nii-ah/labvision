@@ -5,6 +5,7 @@ import { storageService } from '../services/storage.service';
 export const envoyerVersStockage =
   (dossier: string) => async (req: Request, res: Response, next: NextFunction) => {
     try {
+        
       const fichiers: Express.Multer.File[] = [];
       if (req.file) fichiers.push(req.file);
       if (Array.isArray(req.files)) {

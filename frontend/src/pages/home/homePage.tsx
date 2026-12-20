@@ -2,7 +2,7 @@ import { useState, type JSX } from "react";
 import { Link } from "react-router-dom";
 import { DemanderAdhesionButton } from "../../components/DemanderAdhesionButton";
 //import { useNavigate } from "react-router-dom";
-import { Globe, FileText, FolderOpen, Home, BookOpen, Toolbox, CalendarDays, MessageCircle, MessageCircleCheckIcon} from "lucide-react";
+import { Globe, FileText, FolderOpen, Home, BookOpen, Toolbox, CalendarDays, MessageCircle} from "lucide-react";
 import logoLabVision from "../../assets/icons/logo_labVision.png";
 
 const partenaires = [

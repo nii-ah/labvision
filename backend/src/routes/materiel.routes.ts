@@ -25,9 +25,8 @@ router.delete('/:id', authenticateToken, gestion, ctrl.deleteMateriel);
 router.patch('/:id/vitrine', authenticateToken, requireRole('admin'), ctrl.toggleVitrine);
 
 // Fichiers techniques
-router.post('/:id/fichiers', authenticateToken, gestion, uploadMaterielFile, ctrl.addFichier);
+router.post('/:id/fichiers', authenticateToken, gestion, uploadMaterielFile, envoyerVersStockage('materiels'), ctrl.addFichier);
 router.delete('/:id/fichiers/:fichierId', authenticateToken, gestion, ctrl.deleteFichier);
 
-router.post('/:id/fichiers', authenticateToken, gestion, uploadMaterielFile, envoyerVersStockage('materiels'), ctrl.addFichier);
 
 export default router;

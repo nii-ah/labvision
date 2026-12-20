@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { Readable } from 'stream';
 
 const supabase = createClient(

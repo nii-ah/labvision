@@ -17,14 +17,13 @@ router.get('/:id', optionalAuth, ctrl.getEvenementById);
 router.get('/:id/photo', optionalAuth, ctrl.viewPhoto);
 
 // Gestion (admin + responsable des activités)
-router.post('/', authenticateToken, gestion, uploadEvenementPhoto, ctrl.createEvenement);
-router.patch('/:id', authenticateToken, gestion, uploadEvenementPhoto, ctrl.updateEvenement);
+router.post('/', authenticateToken, gestion, uploadEvenementPhoto, envoyerVersStockage('evenements'), ctrl.createEvenement);
+router.patch('/:id', authenticateToken, gestion, uploadEvenementPhoto, envoyerVersStockage('evenements'), ctrl.updateEvenement);
 router.delete('/:id', authenticateToken, gestion, ctrl.deleteEvenement);
 
 // Vitrine : admin uniquement
 router.patch('/:id/vitrine', authenticateToken, requireRole('admin'), ctrl.toggleVitrine);
 
-router.post('/', authenticateToken, gestion, uploadEvenementPhoto, envoyerVersStockage('evenements'), ctrl.createEvenement);
-router.patch('/:id', authenticateToken, gestion, uploadEvenementPhoto, envoyerVersStockage('evenements'), ctrl.updateEvenement);
+
 
 export default router;

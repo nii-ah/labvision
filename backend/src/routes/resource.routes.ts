@@ -15,6 +15,7 @@ router.post(
   authenticateToken,
   requireRole('admin'),
   uploadRessourceFile,
+  envoyerVersStockage('ressources'),
   createRessource
 );
 
@@ -26,13 +27,6 @@ router.patch('/ressources/:id', authenticateToken, requireRole('admin'), updateR
 router.delete('/ressources/:id', authenticateToken, requireRole('admin'), deleteRessource);
 router.patch('/ressources/:id/vitrine', authenticateToken, requireRole('admin'), toggleVitrine);
 
-router.post(
-  '/ressources',
-  authenticateToken,
-  requireRole('admin'),
-  uploadRessourceFile,
-  envoyerVersStockage('ressources'),
-  createRessource
-);
+
 
 export default router;

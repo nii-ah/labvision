@@ -13,22 +13,12 @@ router.post(
   authenticateToken,
   requireAdhesionValidee,
   uploadProjetImages,
+  envoyerVersStockage('projets'),
   createProjet
 );
 router.get('/projets', authenticateToken, getProjets);
 router.get('/projets/:id', authenticateToken, getProjetById);
-router.patch('/projets/:id', authenticateToken, uploadProjetImages, updateProjet);
-router.delete('/projets/:id', authenticateToken, deleteProjet);
-
-router.post(
-  '/projets',
-  authenticateToken,
-  requireAdhesionValidee,
-  uploadProjetImages,
-  envoyerVersStockage('projets'),
-  createProjet
-);
-
 router.patch('/projets/:id', authenticateToken, uploadProjetImages, envoyerVersStockage('projets'), updateProjet);
+router.delete('/projets/:id', authenticateToken, deleteProjet);
 
 export default router;

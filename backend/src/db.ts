@@ -7,11 +7,15 @@ const options: PoolOptions = {
   password: process.env.DB_PASSWORD ?? '',
   database: process.env.DB_NAME!,
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: 5,
+  maxIdle: 5,
+  idleTimeout: 60000,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 10000,
 };
 
 if (process.env.DB_SSL === 'true') {
   options.ssl = { minVersion: 'TLSv1.2', rejectUnauthorized: true };
 }
 
-export const pool = mysql.createPool(options);
+export const pool = mysql.createPool(options);  

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Upload, X, ImagePlus, Loader2 } from 'lucide-react';
-import api, { API_BASE_URL } from '../services/api';
+import api from '../services/api';
 
 interface Domaine {
   id: number;
