@@ -1,8 +1,7 @@
-import { useState, type JSX } from "react";
 import { Link } from "react-router-dom";
 import { DemanderAdhesionButton } from "../../components/DemanderAdhesionButton";
 //import { useNavigate } from "react-router-dom";
-import { Globe, FileText, FolderOpen, Home, BookOpen, Toolbox, CalendarDays, MessageCircle} from "lucide-react";
+import {  FileText, FolderOpen, Home, Toolbox, CalendarDays, MessageCircle} from "lucide-react";
 import logoLabVision from "../../assets/icons/logo_labVision.png";
 
 const partenaires = [
@@ -36,7 +35,7 @@ const projetsRecents = [
   },
 ];
 
-const ressourcesRecentes = [
+/**const ressourcesRecentes = [
   {
     id: 1,
     titre: "Introduction aux énergies renouvelables",
@@ -58,29 +57,21 @@ const ressourcesRecentes = [
     type: "audio",
     date: "12 juin 2026",
   },
-];
+]; */
  
 
-
-const typeIcons: Record<string, JSX.Element> = {
+/*const typeIcons: Record<string, JSX.Element> = {
   pdf:   <FileText className="w-4 h-4" />,
-  video: <FolderOpen className="w-4 h-4" />,
-  audio: <BookOpen className="w-4 h-4" />,
-
 }; 
 const typeLabels: Record<string, string> = {
   pdf:   "PDF",
   video: "Vidéo",
   audio: "Audio",
-};
+};*/
 
   
 
-
 export function HomePage() {
-  //const navigate = useNavigate();
-  const [lang, setLang] = useState("fr");
-  const toggleLang = () => setLang((prev) => (prev === "fr" ? "mg" : "fr"));
 
   
 
@@ -127,13 +118,7 @@ export function HomePage() {
 
             {/* Actions droite */}
             <div className="flex items-center gap-2">
-              <button
-                onClick={toggleLang}
-                className="flex items-center gap-1.5 px-3 py-2 text-label text-text-secondary hover:bg-bg-alt rounded-sm transition border border-border"
-              >
-                <Globe className="w-4 h-4" />
-                <span className="hidden sm:block">{lang === "fr" ? "Malagasy" : "Français"}</span>
-              </button>
+             
               
                 
                 <DemanderAdhesionButton />
@@ -214,7 +199,8 @@ export function HomePage() {
 
       {/* ── SECTION RESSOURCES RÉCENTES ────────────────────── */}
     
-      <section className="section-alt">
+      {/**
+       * <section className="section-alt">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
           <div className="flex items-center justify-between mb-8">
@@ -248,6 +234,7 @@ export function HomePage() {
 
         </div>
       </section> 
+       */}
 
       {/* ── FOOTER ─────────────────────────────────────────── */}
       <footer className="section-dark">
